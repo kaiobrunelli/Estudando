@@ -59,3 +59,5 @@ quadros, fluxograma e "Em um minuto" no fim).
 - Aulas ainda não escritas: `EST.materia({ ..., previstos: [{ numero, titulo, edital }] })` — aparecem na lista
   com o chip e "em preparação"; quando o tópico de mesmo `numero` existir, ele substitui o previsto.
 - Direito Tributário (`estudo/dt-NN-*.js`): Tópico NN = Aula NN da pasta Estratégia (Receita Federal), PDF simplificado.
+- **Para fixar:** todo tópico leva `fixas: { "N.M": ["frase-resumo com <b>termos</b>", ["palavra-chave", ...]] }`,
+  uma entrada por seção. O motor insere o bloco no fim de cada seção (antes da seção seguinte).

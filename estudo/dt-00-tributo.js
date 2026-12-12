@@ -32,6 +32,29 @@
       ["0.10", "Classificações da doutrina"],
     ],
     base: ["CTN, arts. 3º, 4º, 5º, 15, 16, 77 a 82 e 162", "CF, arts. 145, 146, III, a, 148, 149, 149-A, 154, I, 177, § 4º, e 195", "Súmulas Vinculantes 19, 29, 40 e 41", "Súmulas STF 545, 595, 665 e 667"],
+    // "Para fixar": frase-resumo + palavras-chave no fim de cada seção
+    fixas: {
+      "0.1": ["Tributo é receita <b>derivada</b>: sai do patrimônio do particular, por <b>lei</b> e com <b>poder de império</b>; o Direito Tributário cuida de criar, fiscalizar e arrecadar — não do <b>destino</b> do dinheiro.",
+        ["direito público","receita derivada","poder de império","indisponibilidade"]],
+      "0.2": ["Tributo (art. 3º) = <b>P</b>ecuniário, <b>C</b>ompulsório, <b>não S</b>anção, instituído em <b>L</b>ei e cobrado de forma <b>vinculada</b>; dação só em <b>imóveis</b>; tributa-se a renda do ilícito (<i>non olet</i>).",
+        ["PCSL + vinculada","status de LC","dação em imóveis","pecunia non olet"]],
+      "0.3": ["A espécie se define pelo <b>fato gerador</b>, não pelo nome nem pelo destino (art. 4º) — salvo nos tributos <b>finalísticos</b>; o STF adota a teoria <b>pentapartida</b>.",
+        ["fato gerador","nome irrelevante","pentapartida","finalísticos"]],
+      "0.4": ["<b>Imposto</b>: o fato é do <b>contribuinte</b>, sem contraprestação, receita <b>não vinculada</b>; a CF reparte as competências e pede <b>capacidade contributiva</b> sempre que possível.",
+        ["art. 16 do CTN","não vinculado","competência privativa","residual e guerra","capacidade contributiva"]],
+      "0.5": ["<b>Taxa</b>: fato do <b>Estado</b> — <b>poder de polícia</b> ou serviço <b>específico e divisível</b>, de uso efetivo ou <b>potencial</b>; sem base de imposto (pode usar um <b>elemento</b> dela — SV 29).",
+        ["referibilidade","específico e divisível","potencial","SV 41 × SV 19","SV 29"]],
+      "0.6": ["<b>Taxa</b> = lei, compulsória, direito público, receita derivada; <b>tarifa</b> = contrato, facultativa, direito privado, receita originária.",
+        ["lei × contrato","compulsória × facultativa","Súmula 545","água e esgoto = tarifa"]],
+      "0.7": ["<b>Contribuição de melhoria</b>: o fato gerador é a <b>valorização</b> do imóvel, não a obra; limite <b>total</b> = custo da obra, limite <b>individual</b> = valorização — limites do <b>CTN</b>, não da CF.",
+        ["valorização","limite total e individual","art. 82","cobrança após a obra"]],
+      "0.8": ["<b>Empréstimo compulsório</b>: só a <b>União</b>, só por <b>lei complementar</b>, para calamidade, guerra ou investimento urgente; receita <b>vinculada</b> e devolução em <b>dinheiro</b>.",
+        ["União","lei complementar","3 hipóteses","absorção de poder aquisitivo: não"]],
+      "0.9": ["<b>Contribuições especiais</b>: União (sociais, <b>CIDE</b>, corporativas); todos os entes (<b>RPPS</b> dos servidores); Municípios e DF (<b>COSIP</b>); não incidem na <b>exportação</b>.",
+        ["finalísticas","seguridade · gerais · residuais","CIDE extrafiscal","COSIP","OAB e sindical não são tributo"]],
+      "0.10": ["Classifique por <b>fato gerador</b> (vinculado ou não), <b>destino</b> (vinculada ou não), <b>finalidade</b> (fiscal, extrafiscal, parafiscal), <b>encargo</b> (direto ou indireto) e <b>alíquota</b> (proporcional, progressiva, regressiva).",
+        ["vinculado","extrafiscal","parafiscal","indireto","progressivo"]],
+    },
 
     corpo: () => [
       /* ------------------------------------------------------------ 0.1 */

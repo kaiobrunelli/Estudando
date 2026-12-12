@@ -32,6 +32,31 @@
       ["1.11", "Convalidação"],
     ],
     base: ["Lei 9.784/1999, arts. 11 a 15, 50, 53 a 55", "Súmulas 346 e 473 do STF", "Súmula 633 do STJ", "Lei 4.717/1965, art. 2º"],
+    // "Para fixar": frase-resumo + palavras-chave no fim de cada seção
+    fixas: {
+      "1.1": ["Ato administrativo é <b>declaração</b> do Estado com <b>efeito jurídico imediato</b>, sob regime público e controle judicial; <b>atos da administração</b> é o gênero maior; <b>fato</b> é atividade material; e o <b>silêncio</b> só vale se a lei disser.",
+        ["declaração","efeito imediato","gênero × espécie","fato = material","silêncio só com lei"]],
+      "1.2": ["<b>PATI</b>: só a <b>presunção</b> acompanha todo ato (relativa, inverte o ônus); <b>autoexecutoriedade</b> depende de lei ou urgência; <b>tipicidade</b> só nos unilaterais; <b>imperatividade</b> só quando impõe obrigação.",
+        ["PATI","presunção relativa","lei ou urgência","multa não se autoexecuta","exigibilidade = indireta"]],
+      "1.3": ["<b>CoFiFoMOb</b>: competência, finalidade e forma são <b>sempre vinculadas</b>; motivo e objeto guardam o <b>mérito</b> do ato discricionário.",
+        ["CoFiFoMOb","Lei 4.717, art. 2º","3 vinculados","mérito = motivo + objeto"]],
+      "1.4": ["Competência vem da <b>lei</b> e é <b>irrenunciável</b>; <b>delegar é regra</b> (sem hierarquia), <b>avocar é exceção</b> (com hierarquia e temporária); nunca se delega <b>CE-NO-RA</b>.",
+        ["poder-dever","delegação = regra","avocação = exceção","CE-NO-RA"]],
+      "1.5": ["<b>Finalidade</b> é o interesse público geral e o <b>fim específico</b> da lei — fugir dele é <b>desvio</b>; <b>forma</b> é como o ato aparece, e a falta de <b>motivação obrigatória</b> é vício de forma.",
+        ["finalidade geral e específica","impessoalidade","forma vinculada","informalismo moderado"]],
+      "1.6": ["<b>Motivo</b> é o fato + o direito que levam ao ato; <b>motivação</b> é escrevê-lo (art. 50); quem motiva fica preso aos <b>motivos determinantes</b>; <b>objeto</b> é o efeito imediato.",
+        ["motivo ≠ motivação","art. 50 da Lei 9.784","motivos determinantes","motivação aliunde"]],
+      "1.7": ["<b>Excesso</b> (competência) + <b>desvio</b> (finalidade) = abuso de poder; <b>função de fato</b> vale para terceiro de boa-fé; <b>usurpação</b> gera ato inexistente; motivo, objeto e finalidade viciados <b>não se salvam</b>.",
+        ["excesso × desvio","abuso de poder","função de fato","usurpação = inexistente"]],
+      "1.8": ["<b>Mérito</b> = conveniência e oportunidade, só no ato discricionário; o Judiciário controla a <b>legalidade</b> de todos, mas não troca o mérito. Complexo = <b>um ato</b>, vários órgãos; composto = <b>dois atos</b>.",
+        ["mérito","controle de legalidade","complexo × composto","perfeito · eficaz · exaurido"]],
+      "1.9": ["Cinco espécies: <b>normativos</b>, <b>ordinatórios</b>, <b>negociais</b>, <b>enunciativos</b> (CAPA) e <b>punitivos</b>. <b>Licença</b> é vinculada e definitiva; <b>autorização</b> e <b>permissão</b> são discricionárias e precárias.",
+        ["CAPA","licença = vinculada","autorização = particular","permissão = coletivo"]],
+      "1.10": ["<b>Anula</b>-se o ilegal (<i>ex tunc</i>, Administração ou Judiciário, <b>5 anos</b> se favorável e sem má-fé); <b>revoga</b>-se o inconveniente (<i>ex nunc</i>, só a Administração, respeitando o direito adquirido).",
+        ["anulação ex tunc","revogação ex nunc","Súmula 473","art. 54: 5 anos","cassação · caducidade"]],
+      "1.11": ["Convalidar exige <b>FoCo</b> — forma não essencial e competência não exclusiva —, sem lesar o <b>interesse público</b> nem <b>terceiros</b>; os efeitos <b>retroagem</b> (<i>ex tunc</i>).",
+        ["FoCo","ex tunc","ratificação","conversão no objeto plúrimo"]],
+    },
 
     corpo: () => [
       /* ------------------------------------------------------------ 1.1 */

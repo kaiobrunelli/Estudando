@@ -297,6 +297,23 @@
     const la1 = $app.querySelector(".bl > .la");
     if (la1) la1.insertAdjacentHTML("afterbegin", `<div class="doc-base"><p class="la-k">BASE DO TÓPICO</p><p class="lref">${t.base.join("<br>")}</p></div>`);
 
+    // "Para fixar": frase-resumo com palavras-chave no fim de cada seção (t.fixas = { "1.1": ["frase", ["chave", ...]] })
+    if (t.fixas) {
+      const h2s = [...$app.querySelectorAll(".doc h2[id^='s']")];
+      h2s.forEach((h, i) => {
+        const n = (h.querySelector(".n") || {}).textContent;
+        const fx = t.fixas[n];
+        if (!fx) return;
+        const [frase, chaves = []] = Array.isArray(fx) ? fx : [fx];
+        const alvo = h2s[i + 1] ? h2s[i + 1].closest(".bl, .largo") : $app.querySelector(".minuto");
+        alvo.insertAdjacentHTML("beforebegin", `<div class="bl bl-fixa"><div class="tx"><div class="fixa">
+          <p class="fixa-k"><span aria-hidden="true">✎</span> PARA FIXAR <small>${n}</small></p>
+          <p class="fixa-f">${frase}</p>
+          ${chaves.length ? `<p class="fixa-chaves">${chaves.map((c) => `<span>${c}</span>`).join("")}</p>` : ""}
+        </div></div><aside class="la"></aside></div>`);
+      });
+    }
+
     // índice lateral: rola até a seção sem mexer no hash (o hash é a rota)
     $app.querySelectorAll("[data-ir]").forEach((a) => a.addEventListener("click", (ev) => {
       ev.preventDefault();

@@ -31,6 +31,25 @@
       ["1.8", "Momento do fato gerador"],
     ],
     base: ["LC 214/2025, arts. 1º a 10 (com a LC 227/2026)", "CF, arts. 149-B, 150, VI, 156-A e 195, V", "ADCT, art. 124, parágrafo único", "CTN, art. 14"],
+    // "Para fixar": frase-resumo + palavras-chave no fim de cada seção
+    fixas: {
+      "1.1": ["A <b>LC 214/2025</b> instituiu o <b>IBS</b> (Estados, DF e Municípios, compartilhado) e a <b>CBS</b> (União) por lei complementar única, guiados pela <b>neutralidade</b> — que admite exceções.",
+        ["LC 214/2025","IBS compartilhado","CBS da União","neutralidade"]],
+      "1.2": ["<b>Bem</b> inclui direitos; <b>serviço</b> é tudo o que não for bem; <b>fornecer</b> inclui só disponibilizar; e o IBS vai para o local do <b>destinatário</b>, não de quem paga.",
+        ["serviço residual","fornecimento","fornecedor · adquirente · destinatário","energia = bem material"]],
+      "1.3": ["Incide sobre operação <b>onerosa</b> (lista exemplificativa), inclusive com <b>ativo não circulante</b> e atividade <b>não habitual</b>; validade do negócio e <b>lucro</b> são irrelevantes.",
+        ["onerosidade","lista exemplificativa","ativo não circulante","lucro irrelevante"]],
+      "1.4": ["Sem onerosidade, incide quando a empresa <b>tomou crédito</b> e dá o bem de graça: sócios, empregados, <b>brindes</b>, partes relacionadas — pelo <b>valor de mercado</b>. Bonificação incondicional na nota não entra (salvo <b>ad rem</b>).",
+        ["crédito exige débito","brinde sempre","bonificação ≠ brinde","valor de mercado","parte relacionada"]],
+      "1.5": ["Não incide sobre <b>trabalho</b> do empregado e do administrador, <b>transferência</b> entre estabelecimentos (com NF-e), participações, <b>reorganizações</b>, dividendos e <b>doação</b> sem contraprestação.",
+        ["empregado","transferência com NF-e","reorganização","doação: tributa ou estorna"]],
+      "1.6": ["Vários fornecimentos numa operação: <b>especifique</b> cada um, salvo <b>mesmo tratamento</b> ou fornecimento <b>principal + acessório</b>; benefícios seguem a ordem <b>zero → suspensão → isenção → diferimento → redução</b>.",
+        ["especificar","principal e acessório","ordem dos benefícios","não soma reduções"]],
+      "1.7": ["Imunidade protege o <b>fornecimento</b>, nunca a <b>aquisição</b>; ente público só nas <b>finalidades essenciais</b> e sem tarifa; a <b>CBS</b> aproveita as imunidades dos impostos.",
+        ["exportação","templos · partidos · livros","finalidade essencial","aquisição não é imune"]],
+      "1.8": ["Fato gerador no <b>fornecimento</b> (serviço: <b>término</b>); transporte iniciado no País: <b>início</b>; carga do exterior: término; compra pública: <b>pagamento</b>; antecipação acerta no fornecimento.",
+        ["fornecimento","serviço = término","passageiro = início","compra pública = pagamento","antecipação"]],
+    },
 
     corpo: () => [
       /* ------------------------------------------------------------ 1.1 */

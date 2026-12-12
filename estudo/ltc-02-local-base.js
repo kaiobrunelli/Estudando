@@ -31,6 +31,27 @@
       ["2.9", "Responsáveis"],
     ],
     base: ["LC 214/2025, arts. 11 a 26 (com a LC 227/2026)", "CF, art. 156-A, § 1º", "ADCT, art. 15 (Fernando de Noronha)", "LC 123/2006, art. 18-A (MEI)"],
+    // "Para fixar": frase-resumo + palavras-chave no fim de cada seção
+    fixas: {
+      "2.1": ["Bem móvel: IBS onde ocorre a <b>entrega</b> (à distância, o destino indicado); <b>veículo</b> vai para o domicílio do destinatário; leilão e bem sem nota, onde o <b>bem está</b>.",
+        ["destino","entrega","veículo = domicílio","domicílio principal"]],
+      "2.2": ["Imóvel e direito sobre ele: onde o <b>imóvel</b> está (maior área); o resto cai na <b>regra residual</b> — adquirente na onerosa, destinatário na gratuita.",
+        ["local do imóvel","maior área","regra residual","adquirente × destinatário"]],
+      "2.3": ["Serviço segue a conexão física: <b>prestação</b>, <b>evento</b>, passageiro no <b>início</b>, carga na <b>entrega</b>, pedágio <b>proporcional</b>, telefonia no <b>terminal</b>; compra centralizada vai para a <b>matriz</b>.",
+        ["local da prestação","evento","passageiro = início","carga = entrega","matriz"]],
+      "2.4": ["Base = <b>valor integral</b> cobrado, calculado <b>por fora</b>: entram juros, frete, seguros e descontos <b>condicionais</b>; saem IBS/CBS, IPI e descontos <b>incondicionais</b>.",
+        ["valor integral","por fora","condicional entra","incondicional sai","ICMS/ISS fora até 2032"]],
+      "2.5": ["Sem valor confiável, usa-se o <b>valor de mercado</b>; no <b>arbitramento</b>, o fisco segue a ordem: mercado → <b>custo + despesas</b> → preço de órgão, fabricante ou setor.",
+        ["valor de mercado","partes relacionadas","arbitramento","ordem de critérios"]],
+      "2.6": ["Moeda estrangeira pelo câmbio do <b>BC</b>; derivativo que oculta preço <b>entra</b> na base; devolução usa a <b>mesma base e alíquota</b>; passagem de ida e volta internacional: <b>metade</b>.",
+        ["câmbio do BC","derivativo","devolução","metade"]],
+      "2.7": ["Alíquota do IBS = <b>Estado + Município de destino</b>; cada ente fixa a sua por lei; sem lei, vale a <b>alíquota de referência</b> do <b>Senado</b>, ajustada a cada mudança de arrecadação.",
+        ["soma Estado + Município","alíquota uniforme","referência = Senado","art. 19"]],
+      "2.8": ["Contribuinte é o fornecedor com <b>atividade econômica</b>, <b>habitualidade</b> ou <b>profissionalidade</b>; não são: condomínio, consórcio, SCP, <b>nanoempreendedor</b>, produtor rural e TAC.",
+        ["habitualidade","importador","nanoempreendedor","podem optar"]],
+      "2.9": ["<b>Plataforma digital</b> é <b>responsável</b>, não contribuinte; solidários: quem lida com bem <b>sem documento</b>, transportador (até Correios), <b>leiloeiro</b> e quem oculta a operação.",
+        ["plataforma = responsável","solidariedade","sem documento fiscal","grupo econômico sozinho não basta"]],
+    },
 
     corpo: () => [
       /* ------------------------------------------------------------ 2.1 */

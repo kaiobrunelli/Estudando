@@ -230,3 +230,15 @@
   .paragrafo { font-size: 14rem; }
 }
 @media (max-width: 560px) { .duas, .leg, .pati { grid-template-columns: 1fr; } }
+
+/* "Para fixar": frase-resumo com palavras-chave no fim de cada seção */
+.bl-fixa .tx { padding-top: 4px; padding-bottom: 10px; }
+.fixa { position: relative; border: 1.5px solid var(--c); border-left-width: 5px; border-radius: 6px; padding: 12px 18px 12px; margin: 8px 0 14px;
+  background: color-mix(in srgb, var(--c) 6%, #fff); font-family: var(--sans); }
+.fixa-k { font: 700 .66rem var(--sans) !important; letter-spacing: .16em; color: var(--c); margin: 0 0 6px !important; text-align: left !important; }
+.fixa-k span { font-size: .9rem; letter-spacing: 0; margin-right: 4px; }
+.fixa-k small { font-weight: 600; color: var(--cinza); letter-spacing: .06em; margin-left: 6px; }
+.fixa-f { font: 600 1.06rem/1.5 var(--serif) !important; color: #111216; margin: 0 !important; text-align: left !important; }
+.fixa-f b { color: var(--c); }
+.fixa-chaves { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0 !important; }
+.fixa-chaves span { font: 600 .74rem var(--sans); color: var(--c); background: #fff; border: 1px solid color-mix(in srgb, var(--c) 45%, #fff); border-radius: 999px; padding: 2px 10px; }
