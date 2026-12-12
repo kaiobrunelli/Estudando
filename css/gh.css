@@ -219,3 +219,19 @@ body.modo-estudo .rodape { border-top-color: var(--gh-borda); color: var(--gh-ti
   body.modo-estudo .topo { padding-left: 12px; padding-right: 12px; }
   body.modo-estudo .topo-nav a { padding: 6px 8px; }
 }
+
+/* tópicos previstos (aulas ainda não escritas) e matérias recolhíveis na árvore */
+.gh-no > details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; }
+.gh-no > details > summary::-webkit-details-marker { display: none; }
+.gh-no > details > summary::before { content: "▸"; color: var(--gh-tinta-2); font-size: 11px; width: 12px; flex: none; transition: transform .15s; }
+.gh-no > details[open] > summary::before { transform: rotate(90deg); }
+.gh-no > details > summary .gh-mat { flex: 1; }
+.gh-prev { display: flex; gap: 8px; padding: 4px 8px; color: var(--gh-tinta-2); line-height: 1.35; cursor: default; }
+.gh-folha.prev .t { font-style: italic; }
+.gh-arq-prev { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 12px 16px; color: var(--gh-tinta-2); }
+.gh-arq-prev .n { opacity: .55; }
+.gh-arq-prev .t b { color: var(--gh-tinta-2); font-weight: 500; }
+.gh-arq-prev .ir { font-style: italic; font-weight: 400; }
+.gh-prev-lista { display: block; color: var(--gh-tinta-2); font-size: 12px; margin-top: 2px; }
+@media (max-width: 640px) { .gh-arq-prev { grid-template-columns: 40px minmax(0, 1fr); } .gh-arq-prev .gh-chips { grid-column: 2; } .gh-arq-prev .ir { display: none; } }
+.gh-side > * { flex-shrink: 0; }

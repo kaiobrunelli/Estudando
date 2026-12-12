@@ -41,6 +41,13 @@
   const acharMat = (id) => EST.materias.find((m) => m.id === id);
   const topicosDe = (id) => EST.topicos.filter((t) => t.materia === id).sort((a, b) => a.numero.localeCompare(b.numero));
   const disc = (id) => EST.ed && EST.ed.disciplinas.find((d) => d.id === id);
+  // tópicos prontos + previstos (aulas ainda não escritas, declaradas em EST.materia({ previstos: [...] }))
+  function listaDe(m) {
+    const prontos = topicosDe(m.id);
+    const prev = (m.previstos || []).filter((p) => !prontos.some((t) => t.numero === p.numero)).map((p) => ({ ...p, materia: m.id, prev: true }));
+    return [...prontos, ...prev].sort((a, b) => a.numero.localeCompare(b.numero));
+  }
+  const todosPrevistos = () => EST.materias.flatMap((m) => listaDe(m).filter((t) => t.prev));
 
   // { aud, ti, det, fora, d } — aud = Auditor (Auditoria e Fiscalização e/ou Tributação); ti = Auditor TI
   function cargos(t) {
@@ -62,7 +69,7 @@
   }
   // união dos cargos dos tópicos de uma matéria
   function cargosMat(m) {
-    const cs = topicosDe(m.id).map(cargos);
+    const cs = listaDe(m).map(cargos);
     if (!cs.length) return { semInfo: true };
     const dentro = cs.filter((c) => !c.fora && !c.semInfo);
     if (!dentro.length) return cs.some((c) => c.fora) ? { fora: true } : { semInfo: true };
@@ -100,13 +107,15 @@
           <input class="gh-busca" type="search" placeholder="Buscar tópico…" aria-label="Buscar tópico">
           <details class="gh-arvore" open><summary>Matérias</summary>
             <ul>${EST.materias.map((m) => {
-              const ts = topicosDe(m.id);
-              return `<li class="gh-no ${m.id === ativoMat ? "aberto" : ""}">
-                <a class="gh-mat ${m.id === ativoMat && !ativoTop ? "on" : ""}" href="#/estudo/${m.id}"><span class="dot" style="background:${m.cor}"></span>${esc(m.nome)}</a>
-                <ul>${ts.map((t) => { const c = cargos(t); return `<li class="gh-folha" data-busca="${esc((t.titulo + " " + (t.subtitulo || "")).toLowerCase())}" ${passa(c) ? "" : "hidden"}>
-                  <a class="${t === ativoTop ? "on" : ""}" href="#/estudo/${m.id}/${t.id}"><span class="n">${t.numero}</span><span class="t">${esc(t.titulo)}</span></a>
+              const ts = listaDe(m);
+              const aberto = m.id === ativoMat || (!ativoMat && ts.length <= 6);
+              return `<li class="gh-no"><details ${aberto ? "open" : ""}><summary>
+                <a class="gh-mat ${m.id === ativoMat && !ativoTop ? "on" : ""}" href="#/estudo/${m.id}"><span class="dot" style="background:${m.cor}"></span>${esc(m.nome)}</a></summary>
+                <ul>${ts.map((t) => { const c = cargos(t); return `<li class="gh-folha ${t.prev ? "prev" : ""}" data-busca="${esc((t.titulo + " " + (t.subtitulo || "")).toLowerCase())}" ${passa(c) ? "" : "hidden"}>
+                  ${t.prev ? `<span class="gh-prev" title="Em preparação"><span class="n">${t.numero}</span><span class="t">${esc(t.titulo)}</span></span>`
+                    : `<a class="${t === ativoTop ? "on" : ""}" href="#/estudo/${m.id}/${t.id}"><span class="n">${t.numero}</span><span class="t">${esc(t.titulo)}</span></a>`}
                   <span class="mini">${chipsDe(c, true)}</span></li>`; }).join("") || `<li class="gh-vazio">em preparação</li>`}</ul>
-              </li>`; }).join("")}</ul>
+              </details></li>`; }).join("")}</ul>
           </details>
           <div class="gh-leg">
             <p>Chips do edital</p>
@@ -163,7 +172,7 @@
   /* ------------------------------------------------ telas */
   function telaIndice($app) {
     const linhas = EST.materias.map((m) => {
-      const ts = topicosDe(m.id), cm = cargosMat(m);
+      const ts = topicosDe(m.id), cm = cargosMat(m), tot = listaDe(m).length;
       const vis = ts.filter((t) => passa(cargos(t)));
       return `<li class="gh-linha">
         <div class="gh-linha-top">
@@ -173,7 +182,7 @@
         <p class="gh-desc">${m.descricao || ""}</p>
         ${vis.length ? `<ul class="gh-tops">${vis.map((t) => `<li><a href="#/estudo/${m.id}/${t.id}"><span class="n">${t.numero}</span>${esc(t.titulo)}</a>${chipsDe(cargos(t), true)}</li>`).join("")}</ul>`
           : `<p class="gh-oculto">${ts.length ? "Nenhum tópico desta matéria cai para o cargo filtrado." : "Em preparação."}</p>`}
-        <p class="gh-meta"><span class="dot" style="background:${m.cor}"></span>${ts.length} ${ts.length === 1 ? "tópico" : "tópicos"}</p>
+        <p class="gh-meta"><span class="dot" style="background:${m.cor}"></span>${tot > ts.length ? `${ts.length} de ${tot} tópicos prontos` : `${ts.length} ${ts.length === 1 ? "tópico" : "tópicos"}`}</p>
       </li>`;
     }).join("");
     casca($app, {
@@ -196,7 +205,7 @@
   }
 
   function telaMateria(m, $app) {
-    const ts = topicosDe(m.id);
+    const ts = listaDe(m), nProntos = ts.filter((t) => !t.prev).length;
     const discs = [...new Set(ts.map((t) => t.edital && t.edital.disc).filter(Boolean))].map(disc).filter(Boolean);
     const fora = ts.filter((t) => t.edital && t.edital.fora);
     casca($app, {
@@ -206,11 +215,12 @@
           <div><h1>${esc(m.nome)}</h1><p>${m.descricao || ""}</p><span class="gh-chips">${chipsDe(cargosMat(m))}</span></div>
         </div>
         <div class="gh-caixa">
-          <div class="gh-caixa-cab"><b>${ts.length} ${ts.length === 1 ? "tópico" : "tópicos"}</b><span>clique para ler</span></div>
-          <ol class="gh-arqs">${ts.map((t) => { const c = cargos(t); return `<li class="${passa(c) ? "" : "apagado"}"><a href="#/estudo/${m.id}/${t.id}">
-            <span class="n" style="color:${m.cor}">${t.numero}</span>
+          <div class="gh-caixa-cab"><b>${nProntos} ${nProntos === 1 ? "tópico pronto" : "tópicos prontos"}${ts.length > nProntos ? ` · ${ts.length - nProntos} em preparação` : ""}</b><span>clique para ler</span></div>
+          <ol class="gh-arqs">${ts.map((t) => { const c = cargos(t); const dentro = `<span class="n" style="color:${m.cor}">${t.numero}</span>
             <span class="t"><b>${esc(t.titulo)}</b><small>${esc(t.subtitulo || "")}</small></span>
-            <span class="gh-chips">${chipsDe(c)}</span><span class="ir">ler →</span></a></li>`; }).join("") || `<li class="gh-vazio">Nenhum tópico ainda.</li>`}</ol>
+            <span class="gh-chips">${chipsDe(c)}</span>`;
+            return t.prev ? `<li class="prev ${passa(c) ? "" : "apagado"}"><div class="gh-arq-prev">${dentro}<span class="ir">em preparação</span></div></li>`
+              : `<li class="${passa(c) ? "" : "apagado"}"><a href="#/estudo/${m.id}/${t.id}">${dentro}<span class="ir">ler →</span></a></li>`; }).join("") || `<li class="gh-vazio">Nenhum tópico ainda.</li>`}</ol>
         </div>`,
       direita: `<div class="gh-sobre">
           <h3>No edital</h3>
@@ -226,15 +236,17 @@
     const grupo = (titulo, filtroD) => {
       const ds = ed.disciplinas.filter(filtroD);
       return `<div class="gh-caixa"><div class="gh-caixa-cab"><b>${titulo}</b><span>${ds.length} disciplinas</span></div>
-        <table class="gh-tab"><thead><tr><th>Disciplina</th><th>Prova</th><th>Questões</th><th>Cobrado para</th><th>Tópicos prontos</th></tr></thead>
+        <table class="gh-tab"><thead><tr><th>Disciplina</th><th>Prova</th><th>Questões</th><th>Cobrado para</th><th>Tópicos</th></tr></thead>
         <tbody>${ds.map((d) => {
           const ts = EST.topicos.filter((t) => t.edital && t.edital.disc === d.id);
+          const pv = todosPrevistos().filter((t) => t.edital && t.edital.disc === d.id);
           return `<tr class="${passa(cargos({ edital: { disc: d.id } })) ? "" : "apagado"}"><td><b>${esc(d.nome)}</b></td><td>${esc(d.prova)}</td><td>${d.q}</td>
             <td class="gh-chips">${chipsDe(cargos({ edital: { disc: d.id } }))}</td>
-            <td>${ts.map((t) => `<a href="#/estudo/${t.materia}/${t.id}">${t.numero} · ${esc(t.titulo)}</a>`).join("<br>") || `<span class="gh-meta">—</span>`}</td></tr>`;
+            <td>${ts.map((t) => `<a href="#/estudo/${t.materia}/${t.id}">${t.numero} · ${esc(t.titulo)}</a>`).join("<br>") || (pv.length ? "" : `<span class="gh-meta">—</span>`)}
+            ${pv.length ? `<span class="gh-prev-lista">${pv.length} em preparação: ${pv.map((t) => t.numero).join(", ")}</span>` : ""}</td></tr>`;
         }).join("")}</tbody></table></div>`;
     };
-    const fora = EST.topicos.filter((t) => t.edital && t.edital.fora);
+    const fora = [...EST.topicos, ...todosPrevistos()].filter((t) => t.edital && t.edital.fora);
     casca($app, {
       aba: "edital",
       centro: `<div class="gh-mat-cab" style="--c:#0969da"><span class="quad"></span><div><h1>Edital — ${esc(ed.nome)}</h1>
@@ -243,7 +255,7 @@
         ${grupo("Só Auditor (Auditoria e Fiscalização / Tributação)", (d) => !d.areas.includes("ti"))}
         ${grupo("Só Auditor TI (Tecnologia da Informação)", (d) => d.areas.length === 1 && d.areas[0] === "ti")}
         ${fora.length ? `<div class="gh-caixa"><div class="gh-caixa-cab"><b>Tópicos fora deste edital</b><span>${fora.length}</span></div>
-          <ul class="gh-tops solto">${fora.map((t) => `<li><a href="#/estudo/${t.materia}/${t.id}"><span class="n">${t.numero}</span>${esc(t.titulo)}</a><span class="cg cg-fora">fora do edital</span></li>`).join("")}</ul></div>` : ""}`,
+          <ul class="gh-tops solto">${fora.map((t) => `<li>${t.prev ? `<span class="gh-prev"><span class="n">${t.numero}</span>${esc(t.titulo)} <small>(em preparação)</small></span>` : `<a href="#/estudo/${t.materia}/${t.id}"><span class="n">${t.numero}</span>${esc(t.titulo)}</a>`}<span class="cg cg-fora">fora do edital</span></li>`).join("")}</ul></div>` : ""}`,
       direita: painelSobre(),
     });
   }

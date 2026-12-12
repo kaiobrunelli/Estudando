@@ -56,3 +56,6 @@ quadros, fluxograma e "Em um minuto" no fim).
 - Cada tópico diz onde está no edital: `edital: { disc: "adm", itens: "3 · Ato administrativo" }`
   ou `edital: { fora: true, nota: "por que não cai" }` (chip **fora do edital**).
 - Visual da aba (estilo GitHub: barra lateral com árvore, filtro Todos/Auditor/Auditor TI e busca; aba Edital): `css/gh.css`.
+- Aulas ainda não escritas: `EST.materia({ ..., previstos: [{ numero, titulo, edital }] })` — aparecem na lista
+  com o chip e "em preparação"; quando o tópico de mesmo `numero` existir, ele substitui o previsto.
+- Direito Tributário (`estudo/dt-NN-*.js`): Tópico NN = Aula NN da pasta Estratégia (Receita Federal), PDF simplificado.
