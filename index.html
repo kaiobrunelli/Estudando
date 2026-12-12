@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estudando — estudo ativo e revisões</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/estudo.css">
+  <link rel="stylesheet" href="css/gh.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#/">
+      <span class="marca-icone">✦</span>
+      <span>Estudando</span>
+    </a>
+    <nav class="topo-nav">
+      <a href="#/" data-rota="painel">Início</a>
+      <a href="#/estudo" data-rota="estudo">Estudo</a>
+      <a href="#/agenda" data-rota="agenda">Agenda</a>
+      <button id="btn-tema" class="btn-icone" title="Alternar tema claro/escuro" aria-label="Alternar tema">◐</button>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="rodape">
+    <span id="onde-salva">Progresso salvo neste navegador.</span> ·
+    <button class="link" id="btn-exportar">Exportar backup</button> ·
+    <label class="link">Importar backup<input type="file" id="inp-importar" accept=".json" hidden></label>
+  </footer>
+
+  <!-- Conteúdos: cada material é um arquivo em conteudos/ -->
+  <script src="conteudos/materias.js"></script>
+  <script src="conteudos/ec132.js"></script>
+  <script src="conteudos/pt-a01.js"></script>
+  <!-- Estudo (material de leitura): motor antes dos conteúdos -->
+  <script src="js/estudo.js"></script>
+  <script src="estudo/materias.js"></script>
+  <script src="estudo/edital-sefmg.js"></script>
+  <script src="estudo/adm-01-ato.js"></script>
+  <script src="estudo/ltc-01-incidencia.js"></script>
+  <script src="estudo/ltc-02-local-base.js"></script>
+  <!-- Motor -->
+  <script src="js/app.js"></script>
+</body>
+</html>
